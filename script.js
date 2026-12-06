@@ -25,6 +25,8 @@ document.querySelectorAll('.filter').forEach(button => {
     document.querySelectorAll('.project-card').forEach(card => {
       card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
     });
+    const count = document.querySelectorAll('.project-card:not([hidden])').length;
+    document.querySelector('.filter-status').textContent = `프로젝트 ${count}개 표시`;
   });
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
